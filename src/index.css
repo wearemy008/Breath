@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tertiary-container: #222222;
+  --color-surface-container-low: #1A1A1A;
+  --color-on-secondary: #0C0C0C;
+  --color-on-surface-variant: rgba(255, 255, 255, 0.4);
+  --color-inverse-surface: #FFFFFF;
+  --color-surface-variant: #1A1A1A;
+  --color-background: #0C0C0C;
+  --color-on-error-container: #6e1400;
+  --color-secondary-container: #111111;
+  --color-error: #a73b21;
+  --color-on-tertiary-fixed: #FFFFFF;
+  --color-on-secondary-fixed: #FFFFFF;
+  --color-tertiary-fixed: #222222;
+  --color-primary: #D4AF37;
+  --color-on-primary-fixed-variant: #0C0C0C;
+  --color-surface-bright: #1A1A1A;
+  --color-surface-container-high: #2A2A2A;
+  --color-tertiary-fixed-dim: #111111;
+  --color-surface-tint: #D4AF37;
+  --color-primary-dim: #b5952f;
+  --color-inverse-primary: #222222;
+  --color-on-tertiary: #0C0C0C;
+  --color-on-secondary-fixed-variant: #FFFFFF;
+  --color-secondary-fixed-dim: #222222;
+  --color-outline-variant: rgba(255, 255, 255, 0.1);
+  --color-on-tertiary-fixed-variant: #FFFFFF;
+  --color-error-dim: #791903;
+  --color-primary-fixed-dim: #b5952f;
+  --color-tertiary-dim: #AAAAAA;
+  --color-surface-container: #222222;
+  --color-primary-fixed: #D4AF37;
+  --color-secondary-fixed: #222222;
+  --color-error-container: #fd795a;
+  --color-on-background: #FFFFFF;
+  --color-surface-dim: #111111;
+  --color-surface-container-lowest: #0c0c0c;
+  --color-on-surface: #FFFFFF;
+  --color-surface-container-highest: #333333;
+  --color-primary-container: #222222;
+  --color-on-error: #fff7f6;
+  --color-inverse-on-surface: #111111;
+  --color-outline: rgba(255, 255, 255, 0.4);
+  --color-tertiary: #FFFFFF;
+  --color-surface: #0C0C0C;
+  --color-on-tertiary-container: #FFFFFF;
+  --color-on-secondary-container: #FFFFFF;
+  --color-secondary-dim: #AAAAAA;
+  --color-on-primary-fixed: #0C0C0C;
+  --color-on-primary-container: #D4AF37;
+  --color-on-primary: #0C0C0C;
+  --color-secondary: rgba(255, 255, 255, 0.6);
+
+  --font-headline: "Playfair Display", "Georgia", serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Helvetica Neue", Arial, sans-serif;
+  
+  --shadow-ambient: 0 10px 30px rgba(0, 0, 0, 0.8);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
+}
+
+@layer utilities {
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .ghost-border {
+    outline: 1px solid rgba(255, 255, 255, 0.1); 
+  }
+  .btn-gradient {
+    background: linear-gradient(135deg, #222, #111);
+    color: var(--color-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  .btn-gradient:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); 
+    border-color: var(--color-primary);
+  }
+
+  .ambient-shadow {
+    box-shadow: var(--shadow-ambient);
+  }
+
+  /* Custom Toggle Switch for 'Pebble' look -> now sharp */
+  .pebble-toggle:checked {
+      background-color: var(--color-primary);
+      border-color: transparent;
+  }
+  .pebble-toggle:checked:after {
+      transform: translateX(100%);
+      background-color: #0C0C0C;
+  }
+  .pebble-toggle {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      background-color: #222222;
+      border-radius: 0px;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.1);
+  }
+  .pebble-toggle:after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background-color: rgba(255,255,255,0.8);
+      border-radius: 0px;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      box-shadow: none;
+  }
+
+  /* Custom Slider */
+  .rhythm-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.2) !important;
+      border-radius: 0;
+      outline: none;
+  }
+  .rhythm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 0;
+      background: var(--color-primary);
+      cursor: pointer;
+      box-shadow: none;
+      border: 1px solid #0C0C0C;
+  }
+}
